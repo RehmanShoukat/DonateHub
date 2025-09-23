@@ -1,4 +1,4 @@
-import { Button, Form, Input, Typography, message, Card } from 'antd'
+import { Button, Form, Input, Typography, message } from 'antd'
 import axios from 'axios'
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -43,53 +43,38 @@ const Login = () => {
       })
   }
 
+  const Title = Typography
+
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gray-100 px-4">
-      <Card
-        className="w-full max-w-md shadow-lg"
-        bordered={false}
-      >
-        <Typography.Title level={2} className="text-center">
-          Login
-        </Typography.Title>
-
-        <Form layout="vertical" onFinish={handleLogin}>
-          <Form.Item label="Email" required>
-            <Input
-              type="email"
-              name="email"
-              value={state.email}
-              onChange={handleChange}
-              placeholder="Enter your email"
-            />
+    <div
+      className='bg-cover bg-center min-h-screen flex items-center justify-center'
+      style={{ backgroundImage: "url('https://res.cloudinary.com/dl6mko7z1/image/upload/v1753079907/pexels-catscoming-406152_ecfpac.jpg')" }}
+    >
+      <div className='bg-[rgba(255,255,255,0.8)] flex flex-col justify-center p-12 min-h-[300px] rounded-md shadow-md w-full max-w-md'>
+        <Title level={2} className="!text-3xl font-bold text-center mb-4 ">Login</Title>
+        <Form layout='vertical' align="middle">
+          <Form.Item name="email" label="Email" rules={[{ required: true, type: 'email', message: 'Please enter a valid email' }]} >
+            <Input placeholder="Enter your Email" name='email' value={state.email} onChange={handleChange} />
           </Form.Item>
-
-          <Form.Item label="Password" required>
-            <Input.Password
-              name="password"
-              value={state.password}
-              onChange={handleChange}
-              placeholder="Enter your password"
-            />
+          <Form.Item name="password" label="Password" rules={[{ required: true, type: "string", message: 'Please enter a valid password' }]}>
+            <Input.Password name='password' value={state.password} onChange={handleChange} />
           </Form.Item>
-
-          <Button
-            type="primary"
-            htmlType="submit"
-            block
-            loading={isProcessing}
-          >
-            Login
-          </Button>
+          <Form.Item>
+            <Button
+              type='primary'
+              htmlType='submit'
+              loading={isProcessing}
+              onClick={handleLogin}
+              className="!bg-green-400 hover:!bg-green-300 duration-300 text-white w-[50%]"
+            >
+              Login
+            </Button>
+          </Form.Item>
+          <div className='text-xl'>
+            Don't have an account <Link to="/auth/register" className='!underline !text-green-500'>Register</Link>
+          </div>
         </Form>
-
-        <div className="text-center mt-4">
-          <span>Don&apos;t have an account? </span>
-          <Link to="/register" className="text-blue-600 hover:underline">
-            Register
-          </Link>
-        </div>
-      </Card>
+      </div>
     </div>
   )
 }

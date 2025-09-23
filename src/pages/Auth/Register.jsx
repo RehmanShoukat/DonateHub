@@ -1,4 +1,4 @@
-import { Button, Form, Input, Typography, message, Card } from 'antd'
+import { Button, Form, Input, Typography, message } from 'antd'
 import axios from 'axios'
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -14,7 +14,7 @@ const Register = () => {
     setState(s => ({ ...s, [e.target.name]: e.target.value }))
   }
 
-  const handleRegister = async () => {
+  const handleRegister = async (e) => {
     let { fullName, email, password, confirmPassword } = state
     const formData = { fullName, email, password, confirmPassword }
     setIsProcessing(true)
@@ -35,96 +35,38 @@ const Register = () => {
       })
   }
 
+  const Title = Typography;
+
   return (
-    <div
-      className="bg-cover bg-center min-h-screen flex items-center justify-center px-4"
-      style={{
-        backgroundImage:
-          "url('https://res.cloudinary.com/dl6mko7z1/image/upload/v1753079907/pexels-catscoming-406152_ecfpac.jpg')",
-      }}
-    >
-      <Card
-        className="w-full max-w-md shadow-lg"
-        bordered={false}
-        style={{ background: "rgba(255,255,255,0.85)" }}
-      >
-        <Typography.Title level={2} className="!text-3xl font-bold text-center mb-4">
-          Register
-        </Typography.Title>
-
-        <Form layout="vertical" onFinish={handleRegister}>
-          <Form.Item
-            name="fullName"
-            label="Full Name"
-            rules={[{ required: true, message: "Please enter your full name" }]}
-          >
-            <Input
-              placeholder="Enter your full name"
-              name="fullName"
-              value={state.fullName}
-              onChange={handleChange}
-            />
+    <div className='bg-cover bg-center min-h-screen flex items-center justify-center'
+      style={{ backgroundImage: "url('https://res.cloudinary.com/dl6mko7z1/image/upload/v1753079907/pexels-catscoming-406152_ecfpac.jpg')" }}>
+      <div className='bg-[rgba(255,255,255,0.8)] flex flex-col justify-center p-4 min-h-[200px] rounded-md shadow-md w-full max-w-[400px] '>
+        <Title level={2} className="!text-3xl font-bold text-center mb-4 ">Register</Title>
+        <Form layout='vertical' align="middle">
+          <Form.Item name="fullName" label="FullName" rules={[{ required: true, type: 'string', message: 'Please enter your full name' }]} >
+            <Input placeholder="Enter your FullName" name="fullName" value={state.fullName} onChange={handleChange} />
           </Form.Item>
-
-          <Form.Item
-            name="email"
-            label="Email"
-            rules={[{ required: true, type: "email", message: "Please enter a valid email" }]}
-          >
-            <Input
-              placeholder="Enter your email"
-              name="email"
-              value={state.email}
-              onChange={handleChange}
-            />
+          <Form.Item name="email" label="Email" rules={[{ required: true, type: 'email', message: 'Please enter a valid email' }]} >
+            <Input placeholder="Enter your Email" name="email" value={state.email} onChange={handleChange} />
           </Form.Item>
-
-          <Form.Item
-            name="password"
-            label="Password"
-            rules={[{ required: true, message: "Please enter a valid password" }]}
-          >
-            <Input.Password
-              name="password"
-              placeholder="Enter your password"
-              value={state.password}
-              onChange={handleChange}
-            />
+          <Form.Item name="password" label="Password" rules={[{ required: true, message: 'Please enter a valid password' }]}>
+            <Input.Password name='password' placeholder='Enter Your Password' value={state.password} onChange={handleChange} />
           </Form.Item>
-
-          <Form.Item
-            name="confirmPassword"
-            label="Confirm Password"
-            rules={[{ required: true, message: "Please confirm your password" }]}
-          >
-            <Input.Password
-              name="confirmPassword"
-              placeholder="Confirm your password"
-              value={state.confirmPassword}
-              onChange={handleChange}
-            />
+          <Form.Item name="confirmPassword" label="Confirm Password" rules={[{ required: true, message: 'Please confirm your password' }]}>
+            <Input.Password name="confirmPassword" value={state.confirmPassword} placeholder='Confirm Password' onChange={handleChange} />
           </Form.Item>
-
           <Form.Item>
-            <Button
-              htmlType="submit"
-              type="primary"
-              block
-              loading={isProcessing}
-              className="!bg-green-500 hover:!bg-green-400 duration-300"
-            >
+            <Button htmlType='submit' type='primary' loading={isProcessing}
+              className="!bg-green-400 hover:!bg-green-300 duration-300 text-white w-[50%]"
+              onClick={handleRegister}>
               Register
             </Button>
           </Form.Item>
-
-          <div className="text-center">
-            <span>Already have an account? </span>
-            <Link to="/auth/login" className="!underline !text-green-600">
-              Login
-            </Link>
-          </div>
+          <Form.Item>
+            <div className='text-lg'>Already have an account <Link to="/auth/login" className='!underline !text-green-600'>Login</Link></div>
+          </Form.Item>
         </Form>
-      </Card>
+      </div>
     </div>
   )
 }
