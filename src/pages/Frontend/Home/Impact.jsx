@@ -24,7 +24,7 @@ export default function Impact() {
           </p>
         </div>
 
-        <div className="impact-stats flex flex-wrap justify-center gap-12">
+        <div className="impact-stats grid sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-1 justify-center gap-12">
           {stats.map((stat, idx) => (
             <div key={idx} className="impact-stat" data-aos="fade-up" data-aos-delay={idx * 100}>
               <div className="impact-number text-4xl sm:text-5xl font-bold mb-2">
