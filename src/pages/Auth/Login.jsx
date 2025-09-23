@@ -65,13 +65,13 @@ const Login = () => {
               htmlType='submit'
               loading={isProcessing}
               onClick={handleLogin}
-              className="!bg-green-400 hover:!bg-green-300 duration-300 text-white w-[50%]"
+              className="!bg-green-400 hover:!bg-green-200 duration-300 text-white w-[50%]"
             >
               Login
             </Button>
           </Form.Item>
           <div className='text-xl'>
-            Don't have an account <Link to="/auth/register" className='!underline !text-green-500'>Register</Link>
+            Don't have an Account <Link to="/auth/register" className='!underline !text-green-500'>Register</Link>
           </div>
         </Form>
       </div>
